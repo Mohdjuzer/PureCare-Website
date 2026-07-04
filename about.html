@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PureCare — Our Story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,400;1,9..144,500&family=Manrope:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+<style>
+  :root{
+    --forest:#1a3a2e;
+    --forest-deep:#0d1f17;
+    --forest-mid:#244a38;
+    --sage:#8ba888;
+    --sage-light:#b5c9b0;
+    --olive:#6b7a4f;
+    --cream:#f5f1e8;
+    --beige:#e8dfd0;
+    --sand:#d4c5a9;
+    --off-white:#faf8f3;
+    --paper:#f0ebe0;
+    --gold:#c9a961;
+    --champagne:#e6d5a8;
+    --gold-deep:#a8893f;
+    --emerald-soft:#4a7c59;
+    --mist:#c8d5d1;
+    --leaf:#5d7c4a;
+    --leaf-bright:#7da35f;
+    --water:#a8c4d4;
+    --ink:#1a2b22;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:auto;}
+  body{
+    font-family:'Manrope',sans-serif;
+    background:var(--off-white);
+    color:var(--forest-deep);
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    cursor:none;
+  }
+  .serif{font-family:'Fraunces',serif;}
+  .italic-serif{font-family:'Fraunces',serif;font-style:italic;}
+  
+  /* Custom Cursor */
+  .cursor-dot,.cursor-ring{
+    position:fixed;top:0;left:0;pointer-events:none;z-index:9999;
+    border-radius:50%;mix-blend-mode:difference;
+  }
+  .cursor-dot{width:6px;height:6px;background:#fff;transform:translate(-50%,-50%);transition:width .3s,height .3s;}
+  .cursor-ring{width:36px;height:36px;border:1px solid rgba(255,255,255,.6);transform:translate(-50%,-50%);transition:width .3s,height .3s,border-color .3s;}
+  .cursor-ring.hover{width:64px;height:64px;border-color:rgba(201,169,97,.8);}
+  @media (max-width:768px){.cursor-dot,.cursor-ring{display:none;}body{cursor:auto;}}
+
+  /* Navigation */
+  nav.main-nav{
+    position:fixed;top:0;left:0;right:0;z-index:1000;
+    padding:1.5rem 3rem;display:flex;align-items:center;justify-content:space-between;
+    transition:all .5s ease;mix-blend-mode:normal;
+  }
+  nav.main-nav.scrolled{
+    background:rgba(250,248,243,.7);backdrop-filter:blur(20px);
+    padding:1rem 3rem;border-bottom:1px solid rgba(26,59,46,.06);
+  }
+  .nav-logo{font-family:'Fraunces',serif;font-size:1.5rem;letter-spacing:.05em;color:var(--forest-deep);font-weight:500;display:flex;align-items:center;gap:0.75rem;}
+  .nav-logo span{color:var(--gold);}
+  .nav-logo-img{width:32px;height:32px;object-fit:contain;display:block;}
+  .nav-links{display:flex;gap:2.5rem;align-items:center;}
+  .nav-links a{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--forest-deep);text-decoration:none;font-weight:500;position:relative;transition:color .3s;}
+  .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width .4s ease;}
+  .nav-links a:hover::after{width:100%;}
+  .nav-links a.active{color:var(--gold);}
+  .nav-links a.active::after{width:100%;}
+  .nav-cta{padding:.65rem 1.5rem;border:1px solid var(--forest-deep);border-radius:100px;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500;background:transparent;color:var(--forest-deep);cursor:none;transition:all .4s ease;}
+  .nav-cta:hover{background:var(--forest-deep);color:var(--cream);}
+  @media (max-width:900px){nav.main-nav{padding:1rem 1.5rem;}.nav-links{display:none;}.nav-logo{font-size:1.2rem;}.nav-logo-img{width:28px;height:28px;}}
+  @media (max-width:480px){.nav-logo{font-size:1rem;}.nav-logo-img{width:24px;height:24px;}.nav-cta{padding:.5rem 1rem;font-size:.65rem;}}
+
+  /* Section Base */
+  section{position:relative;padding:8rem 0;overflow:hidden;}
+  .container{max-width:1400px;margin:0 auto;padding:0 3rem;}
+  @media (max-width:768px){.container{padding:0 1.5rem;}section{padding:5rem 0;}}
+  .section-label{display:inline-flex;align-items:center;gap:.75rem;font-size:.7rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold-deep);font-weight:600;margin-bottom:1.5rem;}
+  .section-label::before{content:'';width:30px;height:1px;background:var(--gold-deep);}
+  .section-title{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(2.5rem,6vw,5rem);line-height:1.05;letter-spacing:-.02em;color:var(--forest-deep);}
+  .section-title em{font-style:italic;color:var(--emerald-soft);font-weight:400;}
+
+  /* Buttons */
+  .btn-primary{
+    padding:1rem 2.5rem;background:var(--forest-deep);color:var(--cream);
+    border:none;border-radius:100px;font-size:.8rem;letter-spacing:.15em;
+    text-transform:uppercase;font-weight:500;cursor:none;transition:all .4s ease;
+    display:inline-flex;align-items:center;gap:.75rem;position:relative;overflow:hidden;
+  }
+  .btn-primary::before{content:'';position:absolute;inset:0;background:var(--gold);transform:translateX(-101%);transition:transform .5s cubic-bezier(.22,1,.36,1);z-index:0;}
+  .btn-primary:hover::before{transform:translateX(0);}
+  .btn-primary span{position:relative;z-index:1;}
+
+  .btn-secondary{
+    padding:1rem 2.5rem;background:transparent;color:var(--forest-deep);
+    border:1px solid var(--forest-deep);border-radius:100px;font-size:.8rem;
+    letter-spacing:.15em;text-transform:uppercase;font-weight:500;cursor:none;
+    transition:all .4s ease;display:inline-flex;align-items:center;gap:.75rem;
+  }
+  .btn-secondary:hover{background:var(--forest-deep);color:var(--cream);}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1);}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+
+  /* ========== ABOUT HERO ========== */
+  .about-hero{
+    min-height:80vh;
+    display:flex;
+    align-items:center;
+    background:linear-gradient(180deg,var(--off-white) 0%,var(--paper) 50%,var(--beige) 100%);
+    position:relative;
+    padding-top:6rem;
+    overflow:hidden;
+  }
+  .about-hero::before{
+    content:'';
+    position:absolute;
+    top:-30%;
+    right:-10%;
+    width:700px;
+    height:700px;
+    background:radial-gradient(circle,rgba(139,168,136,0.06) 0%,transparent 70%);
+    border-radius:50%;
+    pointer-events:none;
+  }
+  .about-hero::after{
+    content:'';
+    position:absolute;
+    bottom:-20%;
+    left:-5%;
+    width:500px;
+    height:500px;
+    background:radial-gradient(circle,rgba(201,169,97,0.05) 0%,transparent 70%);
+    border-radius:50%;
+    pointer-events:none;
+  }
+  .about-hero-content{position:relative;z-index:1;max-width:800px;}
+  .about-hero .section-title{font-size:clamp(3.5rem,10vw,7rem);letter-spacing:-.04em;line-height:.9;}
+  .about-hero .section-title .word{display:inline-block;overflow:hidden;}
+  .about-hero .section-title .word span{display:inline-block;transform:translateY(110%);animation:wordUp 1.2s cubic-bezier(.22,1,.36,1) forwards;}
+  .about-hero .section-title .word:nth-child(1) span{animation-delay:0.6s;}
+  .about-hero .section-title .word:nth-child(2) span{animation-delay:0.8s;font-style:italic;color:var(--emerald-soft);}
+  .about-hero .section-title .word:nth-child(3) span{animation-delay:1s;}
+  @keyframes wordUp{to{transform:translateY(0);}}
+  .about-hero p{max-width:540px;margin:1.5rem 0 0;color:var(--forest);font-size:1.1rem;line-height:1.8;font-weight:300;opacity:0;animation:fadeUp 1s 1.4s forwards;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+  .about-hero .hero-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;opacity:0;animation:fadeUp 1s 2.2s forwards;}
+  .about-hero .hero-scroll span{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--sage);}
+  .about-hero .hero-scroll .line{width:1px;height:40px;background:rgba(26,59,46,.15);position:relative;overflow:hidden;}
+  .about-hero .hero-scroll .line::after{content:'';position:absolute;top:0;left:0;width:100%;height:50%;background:var(--forest);animation:scrollLine 2s ease-in-out infinite;}
+  @keyframes scrollLine{0%{transform:translateY(-100%);}100%{transform:translateY(200%);}}
+
+  /* ========== OUR STORY ========== */
+  .story-section{background:var(--off-white);}
+  .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+  @media (max-width:900px){.story-grid{grid-template-columns:1fr;gap:3rem;}}
+  .story-image{position:relative;border-radius:28px;overflow:hidden;background:linear-gradient(135deg,#e8efe5,#c4d4c0);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;box-shadow:0 30px 80px -24px rgba(26,59,46,.15);}
+  .story-image .placeholder-icon{font-size:8rem;opacity:0.3;color:var(--forest);}
+  .story-image .floating-leaf{position:absolute;top:-20px;right:-20px;width:120px;opacity:0.15;transform:rotate(45deg);}
+  .story-text h3{font-family:'Fraunces',serif;font-size:2rem;font-weight:400;color:var(--forest-deep);margin-bottom:1.5rem;}
+  .story-text p{font-size:1.05rem;line-height:1.8;color:var(--forest);font-weight:300;margin-bottom:1.5rem;}
+  .story-text .highlight{color:var(--gold-deep);font-weight:500;}
+
+  /* ========== VALUES ========== */
+  .values-section{background:linear-gradient(180deg,var(--paper) 0%,var(--beige) 100%);}
+  .values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;margin-top:4rem;}
+  @media (max-width:900px){.values-grid{grid-template-columns:1fr;}}
+  .value-card{background:var(--off-white);padding:2.5rem;border-radius:24px;border:1px solid rgba(26,59,46,.04);transition:all .5s ease;text-align:center;box-shadow:0 10px 40px -16px rgba(26,59,46,.06);}
+  .value-card:hover{transform:translateY(-8px);box-shadow:0 30px 60px -20px rgba(26,59,46,.15);border-color:rgba(201,169,97,.15);}
+  .value-card .icon{font-size:2.8rem;margin-bottom:1.2rem;display:block;}
+  .value-card h4{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:400;color:var(--forest-deep);margin-bottom:.5rem;}
+  .value-card p{font-size:.95rem;color:var(--sage);line-height:1.7;font-weight:300;}
+
+  /* ========== JOURNEY TIMELINE ========== */
+  .journey-section{background:var(--off-white);}
+  .timeline{position:relative;margin-top:4rem;padding:2rem 0;}
+  .timeline::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;background:linear-gradient(180deg,transparent,var(--sage) 10%,var(--sage) 90%,transparent);transform:translateX(-50%);}
+  .timeline-item{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-bottom:4rem;position:relative;}
+  .timeline-item:last-child{margin-bottom:0;}
+  .timeline-item .year{font-family:'Fraunces',serif;font-size:4rem;font-weight:300;color:var(--gold);line-height:1;text-align:right;padding-right:2rem;}
+  .timeline-item .content{padding-left:2rem;}
+  .timeline-item .content h4{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:400;color:var(--forest-deep);margin-bottom:.5rem;}
+  .timeline-item .content p{color:var(--sage);font-size:.95rem;line-height:1.7;font-weight:300;}
+  .timeline-item .dot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:16px;height:16px;border-radius:50%;background:var(--gold);border:3px solid var(--off-white);box-shadow:0 0 0 4px rgba(201,169,97,.15);}
+  @media (max-width:768px){
+    .timeline::before{left:1.5rem;}
+    .timeline-item{grid-template-columns:1fr;gap:0.5rem;padding-left:4rem;}
+    .timeline-item .year{text-align:left;padding-right:0;font-size:2.5rem;}
+    .timeline-item .content{padding-left:0;}
+    .timeline-item .dot{left:1.5rem;top:1rem;transform:translate(-50%,0);}
+  }
+
+  /* ========== TEAM ========== */
+  .team-section{background:linear-gradient(180deg,var(--beige) 0%,var(--paper) 100%);}
+  .team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:4rem;}
+  @media (max-width:1024px){.team-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:600px){.team-grid{grid-template-columns:1fr;}}
+  .team-card{background:var(--off-white);border-radius:24px;overflow:hidden;text-align:center;transition:all .5s ease;box-shadow:0 10px 40px -16px rgba(26,59,46,.06);}
+  .team-card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -20px rgba(26,59,46,.15);}
+  .team-card .avatar{height:200px;background:linear-gradient(135deg,#e8efe5,#c4d4c0);display:flex;align-items:center;justify-content:center;font-size:4rem;color:var(--forest);opacity:0.5;}
+  .team-card .info{padding:1.5rem;}
+  .team-card .info h4{font-family:'Fraunces',serif;font-size:1.1rem;font-weight:400;color:var(--forest-deep);}
+  .team-card .info .role{font-size:.75rem;color:var(--sage);letter-spacing:.1em;text-transform:uppercase;margin-top:.25rem;}
+
+  /* ========== NEWSLETTER ========== */
+  .newsletter-section{background:var(--forest-deep);color:var(--cream);text-align:center;padding:6rem 0;}
+  .newsletter-section .section-title{color:var(--cream);}
+  .newsletter-section .section-title em{color:var(--champagne);}
+  .newsletter-section .section-label{color:var(--champagne);}
+  .newsletter-section .section-label::before{background:var(--champagne);}
+  .newsletter-form{display:flex;gap:1rem;max-width:500px;margin:2rem auto 0;}
+  @media (max-width:600px){.newsletter-form{flex-direction:column;}}
+  .newsletter-form input{flex:1;padding:1rem 1.5rem;border-radius:100px;border:1px solid rgba(245,241,232,.2);background:rgba(245,241,232,.05);color:var(--cream);font-family:'Manrope',sans-serif;font-size:.9rem;outline:none;}
+  .newsletter-form input::placeholder{color:var(--sage);}
+  .newsletter-form button{padding:1rem 2rem;border-radius:100px;background:var(--gold);color:var(--forest-deep);border:none;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;font-weight:600;cursor:none;transition:all .3s;}
+  .newsletter-form button:hover{background:var(--champagne);}
+
+  /* ========== FOOTER ========== */
+  footer{background:linear-gradient(180deg,var(--forest-deep) 0%,#050d09 100%);color:var(--cream);position:relative;overflow:hidden;padding-top:6rem;}
+  .footer-landscape{position:absolute;bottom:0;left:0;right:0;height:60%;pointer-events:none;}
+  .footer-content{position:relative;z-index:2;}
+  .footer-cta{text-align:center;padding-bottom:5rem;}
+  .footer-cta h2{font-family:'Fraunces',serif;font-size:clamp(2.5rem,6vw,5rem);font-weight:300;line-height:1.1;letter-spacing:-.02em;margin-bottom:2rem;}
+  .footer-cta h2 em{font-style:italic;color:var(--champagne);}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;padding:4rem 0;border-top:1px solid rgba(245,241,232,.1);border-bottom:1px solid rgba(245,241,232,.1);}
+  @media (max-width:900px){.footer-grid{grid-template-columns:1fr 1fr;gap:2rem;}}
+  .footer-brand .footer-logo{font-family:'Fraunces',serif;font-size:2rem;letter-spacing:.05em;margin-bottom:1rem;display:flex;align-items:center;gap:.75rem;}
+  .footer-logo-img{width:40px;height:40px;object-fit:contain;display:block;flex-shrink:0;}
+  .footer-brand p{color:var(--sage);font-size:.9rem;line-height:1.7;max-width:300px;}
+  .footer-col h4{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--champagne);margin-bottom:1.5rem;font-weight:600;}
+  .footer-col a{display:block;color:var(--sage-light);text-decoration:none;font-size:.9rem;margin-bottom:.75rem;transition:color .3s;}
+  .footer-col a:hover{color:var(--cream);}
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding:2rem 0;font-size:.8rem;color:var(--sage);}
+  .footer-bottom .socials{display:flex;gap:1rem;}
+  .footer-bottom .socials a{width:36px;height:36px;border-radius:50%;border:1px solid rgba(245,241,232,.2);display:flex;align-items:center;justify-content:center;color:var(--sage-light);text-decoration:none;transition:all .3s;font-size:.85rem;}
+  .footer-bottom .socials a:hover{background:var(--gold);border-color:var(--gold);color:var(--forest-deep);}
+  @media (max-width:600px){.footer-bottom{flex-direction:column;gap:1.5rem;}.footer-grid{grid-template-columns:1fr;}}
+
+  ::-webkit-scrollbar{width:8px;}
+  ::-webkit-scrollbar-track{background:var(--off-white);}
+  ::-webkit-scrollbar-thumb{background:var(--sage);border-radius:4px;}
+  ::-webkit-scrollbar-thumb:hover{background:var(--gold);}
+</style>
+</head>
+<body>
+
+<!-- ========== CURSOR ========== -->
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<!-- ========== NAVIGATION ========== -->
+<nav class="main-nav">
+  <div class="nav-logo">
+    <img src="Pc_Logo.png" alt="PureCare Logo" class="nav-logo-img">
+    Pure<span>Care</span>
+  </div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="about.html" class="active">About</a>
+    <a href="contact.html">Connect</a>
+  </div>
+  <button class="nav-cta">Shop Now</button>
+</nav>
+
+<!-- ========== ABOUT HERO ========== -->
+<section class="about-hero">
+  <div class="container">
+    <div class="about-hero-content">
+      <div class="section-label">Our Story</div>
+      <h1 class="section-title">
+  <span class="word"><span>Crafted</span></span><br>
+  <span class="word"><span>by nature</span></span><br>
+  <span class="word"><span>for you</span></span>
+</h1>
+      <p>PureCare was born from a simple belief: the earth already holds everything our skin needs. We've spent a decade proving that nature, when honored, is the most powerful form of self-care.</p>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Discover our journey</span>
+    <div class="line"></div>
+  </div>
+</section>
+
+<!-- ========== OUR STORY ========== -->
+<section class="story-section" id="story">
+  <div class="container">
+    <div class="story-grid">
+      <div class="story-image reveal">
+        <svg class="floating-leaf" viewBox="0 0 120 150" fill="none">
+          <path d="M60 10 C85 30 90 60 60 140 C30 60 35 30 60 10Z" fill="#7da35f" opacity="0.6"/>
+          <path d="M60 10 L60 140" stroke="#5d7c4a" stroke-width="1.5" opacity="0.4"/>
+        </svg>
+        <img src="aboutus.jpeg" alt="">
+      </div>
+      <div class="story-text reveal">
+        <div class="section-label">Who We Are</div>
+        <h3>A decade of botanical devotion</h3>
+        <p>At PureCare we believe real beauty isn’t build in a day. It’s built with understanding, consistency and right products
+. We believed there was a better way — one that honored the intelligence of plants and the wisdom of traditional medicine.</p>
+        <p>Today, we're a community of formulators, farmers, and dreamers who source rare botanicals from regenerative growers around the world. <span class="highlight">Every leaf, root, and petal</span> in our formulas is traceable to its source — cultivated by growers who treat their land as a living organism.</p>
+        <p>We don't just create skincare. We nurture a relationship between people and the planet — one that's rooted in respect, transparency, and the quiet magic of nature.</p>
+        <a href="shop.html"><button class="btn-primary" style="margin-top:1rem;"><span>Explore Our Collection</span></button></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== VALUES ========== -->
+<section class="values-section">
+  <div class="container">
+    <div class="reveal" style="text-align:center;">
+      <div class="section-label" style="justify-content:center;">What We Believe</div>
+      <h2 class="section-title">Guided by <em>purpose</em></h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card reveal">
+        <span class="icon">🌱</span>
+        <h4>Purity Above All</h4>
+        <p>We formulate with clinically effective concentrations of active botanicals — never token amounts for marketing. 100% natural origin, always.</p>
+      </div>
+      <div class="value-card reveal">
+        <span class="icon">🌍</span>
+        <h4>Regenerative Sourcing</h4>
+        <p>Every ingredient is sourced from farms that practice regenerative agriculture — healing the land with every harvest.</p>
+      </div>
+      <div class="value-card reveal">
+        <span class="icon">✨</span>
+        <h4>Transparent Craft</h4>
+        <p>We believe in complete transparency. Every formula is third-party tested, every batch is traceable, and every claim is verified.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== JOURNEY TIMELINE ========== -->
+
+<!-- ========== TEAM ========== -->
+
+
+<!-- ========== NEWSLETTER ========== -->
+
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="footer-content">
+    <div class="container">
+      <div class="footer-cta reveal" style="text-align:center;">
+        <h2>Begin your<br><em>ritual</em> today</h2>
+        <div style="margin-top:2rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+          <a href="shop.html"><button class="btn-primary" style="background:var(--gold);color:var(--forest-deep);"><span>Shop the Collection</span></button></a>
+          <a href="contact.html"><button class="btn-secondary" style="border-color:var(--cream);color:var(--cream);"><span>Book a Consultation</span></button></a>
+        </div>
+        <div class="newsletter-form">
+  <form id="newsletterForm" action="https://api.web3forms.com/submit" method="POST">
+    <!-- Web3Forms Access Key -->
+    <input type="hidden" name="access_key" value="265f3e9f-7787-4118-a423-f821ad7b664b">
+    
+    <!-- Additional hidden fields -->
+    <input type="hidden" name="subject" value="New Newsletter Subscription">
+    <input type="hidden" name="from_name" value="PureCare Newsletter">
+    
+    <!-- Bot protection (honeypot) -->
+    <input type="checkbox" name="botcheck" class="hidden" style="display:none;">
+    
+    <!-- Email Input -->
+    <input type="email" name="email" placeholder="email for botanical letters" required>
+    
+    <!-- Redirect after submission -->
+    <input type="hidden" name="redirect" value="https://purecare.com/shop.html">
+    
+    <!-- Submit Button -->
+    <button type="submit">Subscribe</button>
+  </form>
+</div>
+      </div>
+
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+    <img src="Pc_Logo.png" alt="PureCare Logo" class="footer-logo-img">
+    Pure<span style="color:var(--gold);">Care</span>
+  </div>
+          <p>Natural by Nature. A luxury botanical skincare house crafting formulas at the intersection of ancient herbal wisdom and modern dermaceutical science.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a href="shop.html">Protein Wash</a>
+          <a href="shop.html">Serums & Oils</a>
+          <a href="shop.html">Beard Oil</a>
+          <a href="shop.html">Body Care</a>
+          <a href="shop.html">Gifting Solutions</a>
+        </div>
+        <div class="footer-col">
+          <h4>Discover</h4>
+          <a href="about.html">Our Story</a>
+          <a href="about.html">Ingredient Library</a>
+          <a href="about.html">Sustainability</a>
+          
+          <a href="contact.html">Consultations</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="contact.html">Contact</a>
+          <a href="contact.html">Shipping & Returns</a>
+         
+          <a href="index.html">FAQ</a>
+          <a href="shop.html">Find a Boutique</a>
+        </div>
+      </div>
+<div class="footer-bottom">
+        <div>© <span id=""></span> PureCare Botanicals. Crafted with intention.</div>
+        <div class="socials" style="display:flex;gap:0.75rem;align-items:center;">
+  <a href="#" aria-label="Instagram" style="display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid rgba(245,241,232,0.15);color:#b5c9b0;text-decoration:none;transition:all 0.3s ease;background:transparent;cursor:pointer;"
+     onmouseover="this.style.background='#c9a961';this.style.borderColor='#c9a961';this.style.color='#0d1f17';this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 24px rgba(201,169,97,0.2)'"
+     onmouseout="this.style.background='transparent';this.style.borderColor='rgba(245,241,232,0.15)';this.style.color='#b5c9b0';this.style.transform='translateY(0)';this.style.boxShadow='none'">
+    <svg viewBox="0 0 24 24" width="18" height="18" style="fill:currentColor;transition:fill 0.3s ease;">
+      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+    </svg>
+  </a>
+
+  <a href="#" aria-label="Twitter" style="display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid rgba(245,241,232,0.15);color:#b5c9b0;text-decoration:none;transition:all 0.3s ease;background:transparent;cursor:pointer;"
+     onmouseover="this.style.background='#c9a961';this.style.borderColor='#c9a961';this.style.color='#0d1f17';this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 24px rgba(201,169,97,0.2)'"
+     onmouseout="this.style.background='transparent';this.style.borderColor='rgba(245,241,232,0.15)';this.style.color='#b5c9b0';this.style.transform='translateY(0)';this.style.boxShadow='none'">
+    <svg viewBox="0 0 24 24" width="18" height="18" style="fill:currentColor;transition:fill 0.3s ease;">
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+    </svg>
+  </a>
+
+  <a href="#" aria-label="Pinterest" style="display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid rgba(245,241,232,0.15);color:#b5c9b0;text-decoration:none;transition:all 0.3s ease;background:transparent;cursor:pointer;"
+     onmouseover="this.style.background='#c9a961';this.style.borderColor='#c9a961';this.style.color='#0d1f17';this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 24px rgba(201,169,97,0.2)'"
+     onmouseout="this.style.background='transparent';this.style.borderColor='rgba(245,241,232,0.15)';this.style.color='#b5c9b0';this.style.transform='translateY(0)';this.style.boxShadow='none'">
+    <svg viewBox="0 0 24 24" width="18" height="18" style="fill:currentColor;transition:fill 0.3s ease;">
+      <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.244 3.768-5.487 0-2.866-2.059-4.874-5.002-4.874-3.408 0-5.408 2.558-5.408 5.197 0 1.029.397 2.134.893 2.735.098.119.112.224.084.345-.09.379-.293 1.177-.337 1.337-.052.221-.174.269-.399.161-1.49-.696-2.424-2.878-2.424-4.637 0-3.775 2.741-7.24 7.904-7.24 4.147 0 7.372 2.956 7.372 6.905 0 4.123-2.597 7.444-6.2 7.444-1.211 0-2.35-.631-2.74-1.374 0 0-.599 2.281-.746 2.842-.27 1.039-1.001 2.344-1.491 3.14.777.24 1.602.369 2.459.369 6.621 0 11.988-5.367 11.988-11.987C23.99 5.367 18.623 0 12.017 0z"/>
+    </svg>
+  </a>
+
+  <a href="#" aria-label="YouTube" style="display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid rgba(245,241,232,0.15);color:#b5c9b0;text-decoration:none;transition:all 0.3s ease;background:transparent;cursor:pointer;"
+     onmouseover="this.style.background='#c9a961';this.style.borderColor='#c9a961';this.style.color='#0d1f17';this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 24px rgba(201,169,97,0.2)'"
+     onmouseout="this.style.background='transparent';this.style.borderColor='rgba(245,241,232,0.15)';this.style.color='#b5c9b0';this.style.transform='translateY(0)';this.style.boxShadow='none'">
+    <svg viewBox="0 0 24 24" width="18" height="18" style="fill:currentColor;transition:fill 0.3s ease;">
+      <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+    </svg>
+  </a>
+</div>
+        <div>Privacy · Terms · Cookies</div>
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- Footer Landscape -->
+  <div class="footer-landscape">
+    <svg viewBox="0 0 1920 600" preserveAspectRatio="xMidYMax slice" style="width:100%;height:100%;">
+      <defs>
+        <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050d09"/><stop offset="50%" stop-color="#0d1f17"/><stop offset="100%" stop-color="#1a3a2e"/></linearGradient>
+        <radialGradient id="moonGlow"><stop offset="0" stop-color="#e6d5a8" stop-opacity=".4"/><stop offset="100%" stop-color="#e6d5a8" stop-opacity="0"/></radialGradient>
+      </defs>
+      <!-- Sky -->
+      <rect width="1920" height="600" fill="url(#nightSky)"/>
+      <!-- Stars -->
+      <g fill="#fff">
+        <circle cx="100" cy="50" r="1" opacity=".8"><animate attributeName="opacity" values=".8;.2;.8" dur="3s" repeatCount="indefinite"/></circle>
+        <circle cx="250" cy="80" r=".8" opacity=".6"><animate attributeName="opacity" values=".6;.1;.6" dur="4s" repeatCount="indefinite"/></circle>
+        <circle cx="400" cy="40" r="1.2" opacity=".9"><animate attributeName="opacity" values=".9;.3;.9" dur="2.5s" repeatCount="indefinite"/></circle>
+        <circle cx="550" cy="90" r=".7" opacity=".5"><animate attributeName="opacity" values=".5;.1;.5" dur="3.5s" repeatCount="indefinite"/></circle>
+        <circle cx="700" cy="60" r="1" opacity=".7"><animate attributeName="opacity" values=".7;.2;.7" dur="2.8s" repeatCount="indefinite"/></circle>
+        <circle cx="850" cy="100" r=".9" opacity=".8"><animate attributeName="opacity" values=".8;.2;.8" dur="3.2s" repeatCount="indefinite"/></circle>
+        <circle cx="1200" cy="70" r="1.1" opacity=".9"><animate attributeName="opacity" values=".9;.3;.9" dur="2.7s" repeatCount="indefinite"/></circle>
+        <circle cx="1350" cy="110" r=".8" opacity=".6"><animate attributeName="opacity" values=".6;.1;.6" dur="3.8s" repeatCount="indefinite"/></circle>
+        <circle cx="1500" cy="50" r="1" opacity=".7"><animate attributeName="opacity" values=".7;.2;.7" dur="3.1s" repeatCount="indefinite"/></circle>
+        <circle cx="1700" cy="90" r=".9" opacity=".8"><animate attributeName="opacity" values=".8;.2;.8" dur="2.9s" repeatCount="indefinite"/></circle>
+        <circle cx="1800" cy="60" r="1.2" opacity=".9"><animate attributeName="opacity" values=".9;.3;.9" dur="3.5s" repeatCount="indefinite"/></circle>
+      </g>
+      <!-- Moon -->
+      <circle cx="1500" cy="150" r="80" fill="url(#moonGlow)"/>
+      <circle cx="1500" cy="150" r="40" fill="#e6d5a8" opacity=".95"/>
+      <circle cx="1490" cy="140" r="6" fill="#d4c5a9" opacity=".4"/>
+      <circle cx="1510" cy="155" r="4" fill="#d4c5a9" opacity=".3"/>
+      <circle cx="1505" cy="165" r="3" fill="#d4c5a9" opacity=".3"/>
+      <!-- Distant mountains -->
+      <path d="M0,350 L150,220 L300,300 L500,180 L700,280 L900,160 L1100,250 L1300,170 L1500,240 L1700,180 L1920,260 L1920,600 L0,600 Z" fill="#1a3a2e" opacity=".5"/>
+      <!-- Mid mountains -->
+      <path d="M0,420 L200,300 L400,380 L600,280 L800,360 L1000,260 L1200,340 L1400,270 L1600,350 L1800,290 L1920,330 L1920,600 L0,600 Z" fill="#0d1f17" opacity=".7"/>
+      <!-- Foreground -->
+      <path d="M0,480 L200,420 L450,460 L700,410 L950,450 L1200,420 L1450,455 L1700,415 L1920,440 L1920,600 L0,600 Z" fill="#050d09"/>
+      <!-- Trees -->
+      <g fill="#0d1f17">
+        <path d="M80,470 L80,420 Q70,400 75,380 Q65,360 80,340 Q90,360 85,380 Q95,400 80,420 Z"/>
+        <rect x="78" y="460" width="4" height="20"/>
+        <path d="M200,460 L200,400 Q190,380 195,360 Q185,340 200,320 Q215,340 210,360 Q220,380 200,400 Z"/>
+        <rect x="198" y="450" width="4" height="20"/>
+        <path d="M450,470 L450,415 Q440,395 445,375 Q435,355 450,335 Q465,355 460,375 Q470,395 450,415 Z"/>
+        <rect x="448" y="460" width="4" height="20"/>
+        <path d="M700,455 L700,395 Q690,375 695,355 Q685,335 700,315 Q715,335 710,355 Q720,375 700,395 Z"/>
+        <rect x="698" y="445" width="4" height="20"/>
+        <path d="M950,465 L950,410 Q940,390 945,370 Q935,350 950,330 Q965,350 960,370 Q970,390 950,410 Z"/>
+        <rect x="948" y="455" width="4" height="20"/>
+        <path d="M1200,460 L1200,400 Q1190,380 1195,360 Q1185,340 1200,320 Q1215,340 1210,360 Q1220,380 1200,400 Z"/>
+        <rect x="1198" y="450" width="4" height="20"/>
+        <path d="M1450,470 L1450,420 Q1440,400 1445,380 Q1435,360 1450,340 Q1465,360 1460,380 Q1470,400 1450,420 Z"/>
+        <rect x="1448" y="460" width="4" height="20"/>
+        <path d="M1700,460 L1700,400 Q1690,380 1695,360 Q1685,340 1700,320 Q1715,340 1710,360 Q1720,380 1700,400 Z"/>
+        <rect x="1698" y="450" width="4" height="20"/>
+      </g>
+      <!-- River -->
+      <path d="M0,520 Q400,500 800,515 Q1200,530 1920,510 L1920,600 L0,600 Z" fill="#a8c4d4" opacity=".15"/>
+      <path d="M0,535 Q400,520 800,530 Q1200,542 1920,525" stroke="#c8d5d1" stroke-width="1.5" fill="none" opacity=".3"/>
+      <!-- Fireflies -->
+      <g>
+        <circle cx="300" cy="380" r="2" fill="#e6d5a8"><animate attributeName="opacity" values="0;1;0" dur="3s" repeatCount="indefinite"/></circle>
+        <circle cx="500" cy="350" r="1.5" fill="#e6d5a8"><animate attributeName="opacity" values="0;1;0" dur="2.5s" begin=".5s" repeatCount="indefinite"/></circle>
+        <circle cx="750" cy="370" r="2" fill="#e6d5a8"><animate attributeName="opacity" values="0;1;0" dur="3.5s" begin="1s" repeatCount="indefinite"/></circle>
+        <circle cx="950" cy="340" r="1.5" fill="#e6d5a8"><animate attributeName="opacity" values="0;1;0" dur="2.8s" begin="1.5s" repeatCount="indefinite"/></circle>
+        <circle cx="1150" cy="360" r="2" fill="#e6d5a8"><animate attributeName="opacity" values="0;1;0" dur="3.2s" begin=".3s" repeatCount="indefinite"/></circle>
+        <circle cx="1400" cy="380" r="1.5" fill="#e6d5a8"><animate attributeName="opacity" values="0;1;0" dur="2.7s" begin="1.2s" repeatCount="indefinite"/></circle>
+        <circle cx="1600" cy="350" r="2" fill="#e6d5a8"><animate attributeName="opacity" values="0;1;0" dur="3.3s" begin=".7s" repeatCount="indefinite"/></circle>
+        <circle cx="1800" cy="370" r="1.5" fill="#e6d5a8"><animate attributeName="opacity" values="0;1;0" dur="2.9s" begin="1.8s" repeatCount="indefinite"/></circle>
+      </g>
+    </svg>
+  </div>
+</footer>
+
+<script>
+// ========== CUSTOM CURSOR ==========
+const dot = document.querySelector('.cursor-dot');
+const ring = document.querySelector('.cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX;
+  my = e.clientY;
+  dot.style.left = mx + 'px';
+  dot.style.top = my + 'px';
+});
+
+function animRing() {
+  rx += (mx - rx) * 0.15;
+  ry += (my - ry) * 0.15;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+
+document.querySelectorAll('a, button, .value-card, .team-card, .timeline-item').forEach(el => {
+  el.addEventListener('mouseenter', () => ring.classList.add('hover'));
+  el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
+});
+
+// ========== LENIS SMOOTH SCROLL ==========
+const lenis = new Lenis({
+  duration: 1.4,
+  easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+  smoothWheel: true
+});
+
+function raf(time) {
+  lenis.raf(time);
+  requestAnimationFrame(raf);
+}
+requestAnimationFrame(raf);
+
+// ========== GSAP SETUP ==========
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+lenis.on('scroll', ScrollTrigger.update);
+
+// ========== NAVIGATION SCROLL EFFECT ==========
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('.main-nav');
+  if (window.scrollY > 50) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+});
+
+// ========== REVEAL ANIMATIONS ==========
+document.querySelectorAll('.reveal').forEach(el => {
+  ScrollTrigger.create({
+    trigger: el,
+    start: 'top 85%',
+    once: true,
+    onEnter: () => el.classList.add('visible')
+  });
+});
+
+// ========== TIMELINE ANIMATIONS ==========
+document.querySelectorAll('.timeline-item').forEach((item, i) => {
+  ScrollTrigger.create({
+    trigger: item,
+    start: 'top 80%',
+    once: true,
+    onEnter: () => {
+      gsap.from(item, {
+        opacity: 0,
+        x: i % 2 === 0 ? -40 : 40,
+        duration: 1,
+        ease: 'power3.out'
+      });
+      gsap.from(item.querySelector('.dot'), {
+        scale: 0,
+        duration: 0.6,
+        delay: 0.3,
+        ease: 'back.out(2)'
+      });
+    }
+  });
+});
+
+// ========== BUTTON HOVER EFFECTS ==========
+document.querySelectorAll('.btn-primary, .btn-secondary, .nav-cta').forEach(btn => {
+  btn.addEventListener('mouseenter', () => { dot.style.width = '12px'; dot.style.height = '12px'; });
+  btn.addEventListener('mouseleave', () => { dot.style.width = '6px'; dot.style.height = '6px'; });
+});
+
+console.log('🌿 PureCare — About Page Loaded');
+</script>
+</body>
+</html>

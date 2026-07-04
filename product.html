@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PureCare — Product</title>
+<link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="shortcut icon" href="favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="PureCare" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,400;1,9..144,500&family=Manrope:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+<style>
+  /* ========== INHERITED STYLES ========== */
+  :root{
+    --forest:#1a3a2e;
+    --forest-deep:#0d1f17;
+    --forest-mid:#244a38;
+    --sage:#8ba888;
+    --sage-light:#b5c9b0;
+    --olive:#6b7a4f;
+    --cream:#f5f1e8;
+    --beige:#e8dfd0;
+    --sand:#d4c5a9;
+    --off-white:#faf8f3;
+    --paper:#f0ebe0;
+    --gold:#c9a961;
+    --champagne:#e6d5a8;
+    --gold-deep:#a8893f;
+    --emerald-soft:#4a7c59;
+    --mist:#c8d5d1;
+    --leaf:#5d7c4a;
+    --leaf-bright:#7da35f;
+    --water:#a8c4d4;
+    --ink:#1a2b22;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:auto;}
+  body{
+    font-family:'Manrope',sans-serif;
+    background:var(--off-white);
+    color:var(--forest-deep);
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    cursor:none;
+  }
+  .serif{font-family:'Fraunces',serif;}
+  .italic-serif{font-family:'Fraunces',serif;font-style:italic;}
+  
+  /* ========== CUSTOM CURSOR ========== */
+  .cursor-dot,.cursor-ring{
+    position:fixed;top:0;left:0;pointer-events:none;z-index:9999;
+    border-radius:50%;mix-blend-mode:difference;
+  }
+  .cursor-dot{width:6px;height:6px;background:#fff;transform:translate(-50%,-50%);transition:width .3s,height .3s;}
+  .cursor-ring{width:36px;height:36px;border:1px solid rgba(255,255,255,.6);transform:translate(-50%,-50%);transition:width .3s,height .3s,border-color .3s;}
+  .cursor-ring.hover{width:64px;height:64px;border-color:rgba(201,169,97,.8);}
+  @media (max-width:768px){.cursor-dot,.cursor-ring{display:none;}body{cursor:auto;}}
+
+  /* ========== NAVIGATION ========== */
+  nav.main-nav{
+    position:fixed;top:0;left:0;right:0;z-index:1000;
+    padding:1.5rem 3rem;display:flex;align-items:center;justify-content:space-between;
+    transition:all .5s ease;mix-blend-mode:normal;
+  }
+  nav.main-nav.scrolled{
+    background:rgba(250,248,243,.7);backdrop-filter:blur(20px);
+    padding:1rem 3rem;border-bottom:1px solid rgba(26,59,46,.06);
+  }
+  .nav-logo {
+    font-family:'Fraunces',serif;font-size:1.5rem;letter-spacing:.05em;
+    color:var(--forest-deep);font-weight:500;display:flex;align-items:center;gap:0.75rem;
+  }
+  .nav-logo span{color:var(--gold);}
+  .nav-logo-img{width:32px;height:32px;object-fit:contain;display:block;}
+  .nav-links{display:flex;gap:2.5rem;align-items:center;}
+  .nav-links a{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--forest-deep);text-decoration:none;font-weight:500;position:relative;transition:color .3s;}
+  .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width .4s ease;}
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{padding:.65rem 1.5rem;border:1px solid var(--forest-deep);border-radius:100px;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500;background:transparent;color:var(--forest-deep);cursor:none;transition:all .4s ease;}
+  .nav-cta:hover{background:var(--forest-deep);color:var(--cream);}
+  @media (max-width:900px){nav.main-nav{padding:1rem 1.5rem;}.nav-links{display:none;}.nav-logo{font-size:1.2rem;}.nav-logo-img{width:28px;height:28px;}}
+  @media (max-width:480px){.nav-logo{font-size:1rem;}.nav-logo-img{width:24px;height:24px;}.nav-cta{padding:.5rem 1rem;font-size:.65rem;}}
+
+  /* ========== SECTION BASE ========== */
+  section{position:relative;padding:8rem 0;overflow:hidden;}
+  .container{max-width:1400px;margin:0 auto;padding:0 3rem;}
+  @media (max-width:768px){.container{padding:0 1.5rem;}section{padding:5rem 0;}}
+  .section-label{display:inline-flex;align-items:center;gap:.75rem;font-size:.7rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold-deep);font-weight:600;margin-bottom:1.5rem;}
+  .section-label::before{content:'';width:30px;height:1px;background:var(--gold-deep);}
+  .section-title{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(2.5rem,6vw,5rem);line-height:1.05;letter-spacing:-.02em;color:var(--forest-deep);}
+  .section-title em{font-style:italic;color:var(--emerald-soft);font-weight:400;}
+
+  /* ========== BUTTONS ========== */
+  .btn-primary{
+    padding:1rem 2.5rem;background:var(--forest-deep);color:var(--cream);
+    border:none;border-radius:100px;font-size:.8rem;letter-spacing:.15em;
+    text-transform:uppercase;font-weight:500;cursor:none;transition:all .4s ease;
+    display:inline-flex;align-items:center;gap:.75rem;position:relative;overflow:hidden;
+  }
+  .btn-primary::before{content:'';position:absolute;inset:0;background:var(--gold);transform:translateX(-101%);transition:transform .5s cubic-bezier(.22,1,.36,1);z-index:0;}
+  .btn-primary:hover::before{transform:translateX(0);}
+  .btn-primary span{position:relative;z-index:1;}
+  .btn-secondary{
+    padding:1rem 2.5rem;background:transparent;color:var(--forest-deep);
+    border:1px solid var(--forest-deep);border-radius:100px;font-size:.8rem;
+    letter-spacing:.15em;text-transform:uppercase;font-weight:500;cursor:none;
+    transition:all .4s ease;display:inline-flex;align-items:center;gap:.75rem;
+  }
+  .btn-secondary:hover{background:var(--forest-deep);color:var(--cream);}
+
+  /* ========== REVEAL ========== */
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1);}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+
+  /* ========== PRODUCT HERO ========== */
+  .product-hero{background:linear-gradient(180deg,var(--off-white) 0%,var(--paper) 100%);padding-top:8rem;}
+  .product-hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;}
+  @media (max-width:900px){.product-hero-grid{grid-template-columns:1fr;gap:3rem;}}
+
+  /* Gallery */
+  .product-gallery{position:relative;}
+  .product-main-image{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(135deg,#e8efe5,#c4d4c0);aspect-ratio:1;display:flex;align-items:center;justify-content:center;cursor:zoom-in;}
+  .product-main-image img{width:80%;height:80%;object-fit:contain;transition:transform .6s ease;}
+  .product-main-image:hover img{transform:scale(1.05);}
+  .product-badge{position:absolute;top:1.5rem;left:1.5rem;padding:.5rem 1.25rem;background:var(--gold);color:var(--forest-deep);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;border-radius:100px;z-index:2;}
+  .product-wishlist{position:absolute;top:1.5rem;right:1.5rem;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.8);backdrop-filter:blur(10px);border:none;cursor:none;display:flex;align-items:center;justify-content:center;font-size:1.2rem;transition:all .3s;z-index:2;}
+  .product-wishlist:hover{background:var(--cream);transform:scale(1.1);}
+
+  /* Thumbnails */
+  .product-thumbnails{display:flex;gap:1rem;margin-top:1.5rem;overflow-x:auto;padding-bottom:.5rem;}
+  .product-thumbnails::-webkit-scrollbar{height:4px;}
+  .product-thumbnails::-webkit-scrollbar-thumb{background:var(--sage);border-radius:4px;}
+  .product-thumbnails::-webkit-scrollbar-track{background:transparent;}
+  .thumb-item{flex:0 0 80px;height:80px;border-radius:16px;overflow:hidden;border:2px solid transparent;cursor:none;transition:all .3s;background:linear-gradient(135deg,#e8efe5,#c4d4c0);display:flex;align-items:center;justify-content:center;}
+  .thumb-item.active{border-color:var(--gold);}
+  .thumb-item:hover{border-color:var(--sage-light);transform:translateY(-2px);}
+  .thumb-item img{width:70%;height:70%;object-fit:contain;}
+
+  /* Product Info */
+  .product-info-section{}
+  .product-category{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:.5rem;}
+  .product-name{font-family:'Fraunces',serif;font-size:clamp(2rem,3vw,3.5rem);font-weight:300;color:var(--forest-deep);line-height:1.1;margin-bottom:.5rem;}
+  .product-rating{display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem;}
+  .stars{color:var(--gold);font-size:1rem;letter-spacing:2px;}
+  .rating-text{font-size:.8rem;color:var(--sage);}
+  .product-price{display:flex;align-items:center;gap:1.5rem;margin-bottom:1.5rem;}
+  .price-current{font-family:'Fraunces',serif;font-size:2.5rem;color:var(--forest-deep);}
+  .price-original{font-size:1.2rem;color:var(--sage);text-decoration:line-through;}
+  .price-discount{font-size:.8rem;color:#e74c3c;font-weight:600;}
+  .product-description{font-size:1rem;line-height:1.8;color:var(--forest);margin-bottom:2rem;font-weight:300;}
+
+  /* Product Options */
+  .product-options{margin-bottom:2rem;}
+  .option-group{margin-bottom:1.5rem;}
+  .option-label{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--forest-deep);font-weight:600;display:block;margin-bottom:.75rem;}
+  .shade-selector{display:flex;gap:.75rem;flex-wrap:wrap;}
+  .shade-option{width:40px;height:40px;border-radius:50%;border:2px solid rgba(26,59,46,.15);cursor:none;transition:all .3s;display:flex;align-items:center;justify-content:center;position:relative;}
+  .shade-option.active{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,169,97,.2);}
+  .shade-option:hover{transform:translateY(-2px);border-color:var(--gold);}
+  .shade-option .color-swatch{width:28px;height:28px;border-radius:50%;}
+  .shade-option .shade-tooltip{position:absolute;bottom:-30px;left:50%;transform:translateX(-50%);background:var(--forest-deep);color:var(--cream);padding:2px 10px;border-radius:8px;font-size:.6rem;white-space:nowrap;opacity:0;transition:opacity .3s;}
+  .shade-option:hover .shade-tooltip{opacity:1;}
+
+  .size-selector{display:flex;gap:.75rem;flex-wrap:wrap;}
+  .size-option{padding:.5rem 1.5rem;border:1px solid rgba(26,59,46,.15);border-radius:100px;background:transparent;cursor:none;transition:all .3s;font-size:.8rem;color:var(--forest-deep);}
+  .size-option.active{border-color:var(--gold);background:var(--gold);color:var(--forest-deep);}
+  .size-option:hover{border-color:var(--gold);transform:translateY(-2px);}
+
+  .variant-selector{display:flex;gap:.75rem;flex-wrap:wrap;}
+  .variant-option{padding:.5rem 1.5rem;border:1px solid rgba(26,59,46,.15);border-radius:100px;background:transparent;cursor:none;transition:all .3s;font-size:.8rem;color:var(--forest-deep);}
+  .variant-option.active{border-color:var(--gold);background:var(--forest-deep);color:var(--cream);}
+  .variant-option:hover{border-color:var(--gold);transform:translateY(-2px);}
+
+  /* Quantity */
+  .quantity-selector{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;}
+  .qty-btn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(26,59,46,.15);background:transparent;cursor:none;font-size:1.2rem;display:flex;align-items:center;justify-content:center;transition:all .3s;}
+  .qty-btn:hover{border-color:var(--gold);background:var(--gold);}
+  .qty-value{font-size:1.2rem;font-weight:600;min-width:40px;text-align:center;}
+
+  /* Action Buttons */
+  .product-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem;}
+  .product-actions .btn-primary{flex:1;min-width:200px;}
+  .product-actions .btn-secondary{flex:1;min-width:200px;}
+
+  /* Delivery Info */
+  .delivery-info{display:flex;gap:2rem;flex-wrap:wrap;padding:1.5rem;background:rgba(245,241,232,.5);border-radius:16px;margin-bottom:1.5rem;}
+  .delivery-item{display:flex;align-items:center;gap:.75rem;font-size:.8rem;color:var(--forest);}
+  .delivery-item .icon{font-size:1.2rem;}
+
+  /* Secure Checkout */
+  .secure-checkout{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;padding-top:1.5rem;border-top:1px solid rgba(26,59,46,.08);}
+  .secure-checkout span{font-size:.7rem;color:var(--sage);letter-spacing:.05em;display:flex;align-items:center;gap:.5rem;}
+  .payment-icons{display:flex;gap:.5rem;font-size:1.5rem;color:var(--sage);}
+
+  /* ========== PRODUCT DETAILS TABS ========== */
+  .details-section{background:var(--off-white);}
+  .tabs{display:flex;gap:2rem;border-bottom:1px solid rgba(26,59,46,.1);margin-bottom:3rem;overflow-x:auto;}
+  .tab-btn{background:none;border:none;padding:1rem 0;font-family:'Manrope',sans-serif;font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;color:var(--sage);cursor:none;transition:all .3s;position:relative;white-space:nowrap;}
+  .tab-btn::after{content:'';position:absolute;bottom:-1px;left:0;width:0;height:2px;background:var(--gold);transition:width .4s ease;}
+  .tab-btn.active{color:var(--forest-deep);}
+  .tab-btn.active::after{width:100%;}
+  .tab-btn:hover{color:var(--forest-deep);}
+  .tab-content{display:none;animation:fadeUp .6s ease forwards;}
+  .tab-content.active{display:block;}
+  .tab-content p{font-size:1rem;line-height:1.8;color:var(--forest);font-weight:300;max-width:800px;}
+  .tab-content ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem;}
+  @media (max-width:600px){.tab-content ul{grid-template-columns:1fr;}}
+  .tab-content ul li{display:flex;align-items:center;gap:.75rem;font-size:.95rem;color:var(--forest);padding:.5rem 0;border-bottom:1px solid rgba(26,59,46,.05);}
+  .tab-content ul li::before{content:'✓';color:var(--gold);font-weight:600;}
+
+  /* ========== INGREDIENTS ========== */
+  .ingredients-section{background:var(--forest-deep);color:var(--cream);}
+  .ingredients-section .section-title{color:var(--cream);}
+  .ingredients-section .section-title em{color:var(--sage-light);}
+  .ingredients-section .section-label{color:var(--champagne);}
+  .ingredients-section .section-label::before{background:var(--champagne);}
+  .ingredient-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:4rem;}
+  @media (max-width:1100px){.ingredient-cards{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:600px){.ingredient-cards{grid-template-columns:1fr;}}
+  .ingredient-card{background:rgba(245,241,232,.04);border:1px solid rgba(245,241,232,.08);border-radius:20px;padding:2rem;transition:all .5s ease;cursor:none;text-align:center;}
+  .ingredient-card:hover{background:rgba(245,241,232,.08);border-color:rgba(201,169,97,.3);transform:translateY(-6px);}
+  .ingredient-card .icon{font-size:2.5rem;margin-bottom:1rem;}
+  .ingredient-card h4{font-family:'Fraunces',serif;font-size:1.2rem;margin-bottom:.5rem;color:var(--cream);}
+  .ingredient-card p{font-size:.85rem;color:var(--sage-light);line-height:1.6;}
+
+  /* ========== ROUTINE ========== */
+  .routine-section{background:linear-gradient(180deg,var(--forest-mid) 0%,var(--off-white) 30%,var(--off-white) 100%);}
+  .routine-steps{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem;margin-top:4rem;position:relative;}
+  @media (max-width:900px){.routine-steps{grid-template-columns:repeat(3,1fr);}}
+  @media (max-width:600px){.routine-steps{grid-template-columns:1fr;}}
+  .routine-step{text-align:center;padding:2rem 1rem;background:var(--off-white);border-radius:20px;box-shadow:0 10px 40px -15px rgba(26,59,46,.1);transition:all .5s ease;position:relative;}
+  .routine-step.active-step{background:var(--cream);border:2px solid var(--gold);transform:translateY(-4px);}
+  .routine-step .step-number{font-family:'Fraunces',serif;font-size:2rem;color:var(--gold);margin-bottom:.5rem;}
+  .routine-step .step-icon{font-size:2rem;margin-bottom:.5rem;}
+  .routine-step h4{font-family:'Fraunces',serif;font-size:1.1rem;color:var(--forest-deep);margin-bottom:.25rem;}
+  .routine-step p{font-size:.8rem;color:var(--sage);}
+
+  /* ========== BEFORE/AFTER ========== */
+  .ba-section{background:linear-gradient(180deg,var(--off-white) 0%,var(--beige) 100%);}
+  .ba-container{margin-top:4rem;position:relative;border-radius:24px;overflow:hidden;box-shadow:0 30px 80px -20px rgba(26,59,46,.2);}
+  .ba-slider{position:relative;width:100%;height:500px;overflow:hidden;cursor:ew-resize;user-select:none;}
+  @media (max-width:768px){.ba-slider{height:350px;}}
+  .ba-img{position:absolute;inset:0;background-size:cover;background-position:center;}
+  .ba-before{width:100%;height:100%;background:linear-gradient(135deg,#d4c5a9,#b8a884);}
+  .ba-after{width:50%;height:100%;overflow:hidden;background:linear-gradient(135deg,#c4d4c0,#8ba888);}
+  .ba-after img,.ba-before img{width:100%;height:100%;object-fit:cover;}
+  .ba-label{position:absolute;top:2rem;padding:.5rem 1.25rem;background:rgba(13,31,23,.7);backdrop-filter:blur(10px);color:var(--cream);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;border-radius:100px;z-index:5;}
+  .ba-label-before{left:2rem;}
+  .ba-label-after{right:2rem;}
+  .ba-handle{position:absolute;top:0;bottom:0;width:3px;background:var(--off-white);left:50%;transform:translateX(-50%);z-index:10;cursor:ew-resize;box-shadow:0 0 20px rgba(0,0,0,.3);}
+  .ba-handle-grip{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:var(--off-white);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(0,0,0,.2);}
+  .ba-handle-grip::before,.ba-handle-grip::after{content:'';width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;}
+  .ba-handle-grip::before{border-right:8px solid var(--forest-deep);margin-right:3px;}
+  .ba-handle-grip::after{border-left:8px solid var(--forest-deep);margin-left:3px;}
+
+  /* ========== REVIEWS ========== */
+  .reviews-section{background:var(--paper);}
+  .reviews-grid{display:grid;grid-template-columns:1fr 2fr;gap:3rem;margin-top:4rem;}
+  @media (max-width:900px){.reviews-grid{grid-template-columns:1fr;}}
+  .review-summary{background:var(--off-white);padding:2rem;border-radius:20px;box-shadow:0 10px 40px -15px rgba(26,59,46,.1);}
+  .review-summary .big-rating{font-family:'Fraunces',serif;font-size:4rem;color:var(--forest-deep);}
+  .review-summary .big-stars{font-size:1.5rem;color:var(--gold);margin:.5rem 0;}
+  .review-summary .total-reviews{color:var(--sage);font-size:.9rem;}
+  .rating-bar{display:flex;align-items:center;gap:1rem;margin:.5rem 0;}
+  .rating-bar .bar-label{font-size:.8rem;color:var(--forest);min-width:30px;}
+  .rating-bar .bar-track{flex:1;height:6px;background:rgba(26,59,46,.1);border-radius:3px;overflow:hidden;}
+  .rating-bar .bar-fill{height:100%;background:var(--gold);border-radius:3px;transition:width 1s ease;}
+  .rating-bar .bar-count{font-size:.8rem;color:var(--sage);min-width:30px;}
+
+  .review-card{background:var(--off-white);padding:1.5rem;border-radius:16px;margin-bottom:1.5rem;box-shadow:0 4px 20px -10px rgba(26,59,46,.08);transition:all .3s;}
+  .review-card:hover{transform:translateY(-2px);box-shadow:0 8px 30px -12px rgba(26,59,46,.15);}
+  .review-header{display:flex;align-items:center;gap:1rem;margin-bottom:.75rem;}
+  .review-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--sage),var(--emerald-soft));display:flex;align-items:center;justify-content:center;color:var(--cream);font-family:'Fraunces',serif;font-size:1.1rem;}
+  .review-name{font-weight:600;color:var(--forest-deep);}
+  .review-date{font-size:.75rem;color:var(--sage);}
+  .review-stars{color:var(--gold);font-size:.85rem;margin:.25rem 0;}
+  .review-text{font-size:.95rem;line-height:1.6;color:var(--forest);font-weight:300;}
+  .review-verified{display:inline-flex;align-items:center;gap:.25rem;font-size:.65rem;color:var(--gold);margin-top:.5rem;}
+  .review-verified::before{content:'✓';}
+
+  /* ========== RELATED PRODUCTS ========== */
+  .related-section{background:var(--off-white);}
+  .related-scroll{display:flex;gap:2rem;overflow-x:auto;padding:1rem 0 2rem;scroll-behavior:smooth;}
+  .related-scroll::-webkit-scrollbar{height:6px;}
+  .related-scroll::-webkit-scrollbar-thumb{background:var(--sage);border-radius:3px;}
+  .related-scroll::-webkit-scrollbar-track{background:transparent;}
+  .related-card{flex:0 0 280px;background:var(--off-white);border-radius:20px;overflow:hidden;box-shadow:0 10px 40px -15px rgba(26,59,46,.1);transition:all .5s ease;cursor:none;text-decoration:none;color:inherit;display:block;}
+  .related-card:hover{transform:translateY(-8px);box-shadow:0 20px 60px -20px rgba(26,59,46,.2);}
+  .related-card .card-image{height:240px;background:linear-gradient(135deg,#e8efe5,#c4d4c0);display:flex;align-items:center;justify-content:center;position:relative;}
+  .related-card .card-image img{width:60%;height:60%;object-fit:contain;transition:transform .6s;}
+  .related-card:hover .card-image img{transform:scale(1.08);}
+  .related-card .card-badge{position:absolute;top:1rem;right:1rem;padding:.25rem .75rem;background:var(--gold);color:var(--forest-deep);font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;font-weight:600;border-radius:100px;}
+  .related-card .card-info{padding:1.5rem;}
+  .related-card .card-info h4{font-family:'Fraunces',serif;font-size:1.1rem;color:var(--forest-deep);margin-bottom:.25rem;}
+  .related-card .card-info .card-category{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--sage);}
+  .related-card .card-info .card-price{font-family:'Fraunces',serif;font-size:1.3rem;color:var(--forest-deep);margin-top:.5rem;}
+  .related-card .card-info .card-add{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--forest-deep);display:flex;align-items:center;gap:.5rem;cursor:none;font-weight:600;margin-top:.5rem;transition:gap .3s;}
+  .related-card .card-info .card-add:hover{gap:1rem;}
+  .related-card .card-info .card-add::after{content:'→';}
+
+  /* ========== NEWSLETTER ========== */
+  .newsletter-section{background:var(--forest-deep);color:var(--cream);text-align:center;padding:6rem 0;}
+  .newsletter-section .section-title{color:var(--cream);}
+  .newsletter-section .section-title em{color:var(--champagne);}
+  .newsletter-section .section-label{color:var(--champagne);}
+  .newsletter-section .section-label::before{background:var(--champagne);}
+  .newsletter-form{display:flex;gap:1rem;max-width:500px;margin:2rem auto 0;}
+  @media (max-width:600px){.newsletter-form{flex-direction:column;}}
+  .newsletter-form input{flex:1;padding:1rem 1.5rem;border-radius:100px;border:1px solid rgba(245,241,232,.2);background:rgba(245,241,232,.05);color:var(--cream);font-family:'Manrope',sans-serif;font-size:.9rem;outline:none;}
+  .newsletter-form input::placeholder{color:var(--sage);}
+  .newsletter-form button{padding:1rem 2rem;border-radius:100px;background:var(--gold);color:var(--forest-deep);border:none;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;font-weight:600;cursor:none;transition:all .3s;}
+  .newsletter-form button:hover{background:var(--champagne);}
+
+  /* ========== FOOTER ========== */
+  footer{background:linear-gradient(180deg,var(--forest-deep) 0%,#050d09 100%);color:var(--cream);position:relative;overflow:hidden;padding-top:6rem;}
+  .footer-landscape{position:absolute;bottom:0;left:0;right:0;height:60%;pointer-events:none;}
+  .footer-content{position:relative;z-index:2;}
+  .footer-cta{text-align:center;padding-bottom:5rem;}
+  .footer-cta h2{font-family:'Fraunces',serif;font-size:clamp(2.5rem,6vw,5rem);font-weight:300;line-height:1.1;letter-spacing:-.02em;margin-bottom:2rem;}
+  .footer-cta h2 em{font-style:italic;color:var(--champagne);}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;padding:4rem 0;border-top:1px solid rgba(245,241,232,.1);border-bottom:1px solid rgba(245,241,232,.1);}
+  @media (max-width:900px){.footer-grid{grid-template-columns:1fr 1fr;gap:2rem;}}
+  .footer-brand .footer-logo{font-family:'Fraunces',serif;font-size:2rem;letter-spacing:.05em;margin-bottom:1rem;display:flex;align-items:center;gap:.75rem;}
+  .footer-logo-img{width:40px;height:40px;object-fit:contain;display:block;flex-shrink:0;}
+  .footer-brand p{color:var(--sage);font-size:.9rem;line-height:1.7;max-width:300px;}
+  .footer-col h4{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--champagne);margin-bottom:1.5rem;font-weight:600;}
+  .footer-col a{display:block;color:var(--sage-light);text-decoration:none;font-size:.9rem;margin-bottom:.75rem;transition:color .3s;}
+  .footer-col a:hover{color:var(--cream);}
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding:2rem 0;font-size:.8rem;color:var(--sage);}
+  .footer-bottom .socials{display:flex;gap:1rem;}
+  .footer-bottom .socials a{width:36px;height:36px;border-radius:50%;border:1px solid rgba(245,241,232,.2);display:flex;align-items:center;justify-content:center;color:var(--sage-light);text-decoration:none;transition:all .3s;font-size:.85rem;}
+  .footer-bottom .socials a:hover{background:var(--gold);border-color:var(--gold);color:var(--forest-deep);}
+  @media (max-width:600px){.footer-bottom{flex-direction:column;gap:1.5rem;}.footer-grid{grid-template-columns:1fr;}}
+
+  /* ========== STICKY ADD TO CART (Mobile) ========== */
+  .sticky-cart{
+    position:fixed;bottom:0;left:0;right:0;z-index:999;
+    background:rgba(255,255,255,.95);backdrop-filter:blur(20px);
+    padding:1rem 1.5rem;display:none;align-items:center;justify-content:space-between;
+    box-shadow:0 -4px 30px rgba(0,0,0,.08);
+    border-top:1px solid rgba(26,59,46,.06);
+  }
+  @media (max-width:768px){.sticky-cart{display:flex;}}
+  .sticky-cart .sticky-info{display:flex;flex-direction:column;}
+  .sticky-cart .sticky-name{font-size:.85rem;font-weight:600;color:var(--forest-deep);}
+  .sticky-cart .sticky-price{font-family:'Fraunces',serif;font-size:1.2rem;color:var(--forest-deep);}
+  .sticky-cart .sticky-btn{padding:.75rem 2rem;background:var(--forest-deep);color:var(--cream);border:none;border-radius:100px;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;font-weight:500;cursor:none;transition:all .3s;}
+  .sticky-cart .sticky-btn:hover{background:var(--gold);color:var(--forest-deep);}
+
+  /* ========== ANIMATIONS ========== */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+  
+  /* Scrollbar */
+  ::-webkit-scrollbar{width:8px;}
+  ::-webkit-scrollbar-track{background:var(--off-white);}
+  ::-webkit-scrollbar-thumb{background:var(--sage);border-radius:4px;}
+  ::-webkit-scrollbar-thumb:hover{background:var(--gold);}
+</style>
+</head>
+<body>
+
+<!-- ========== CURSOR ========== -->
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<!-- ========== NAVIGATION ========== -->
+<nav class="main-nav">
+  <div class="nav-logo">
+    <img src="Pc_Logo.png" alt="PureCare Logo" class="nav-logo-img">
+    Pure<span>Care</span>
+  </div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">Story</a>
+    <a href="contact.html">Connect</a>
+  
+  </div>
+  <button class="nav-cta">Shop Now</button>
+</nav>
+
+<!-- ========== PRODUCT DATA (Must match shop.html) ========== -->
+<script src="products.js"></script>
+
+<!-- ========== PRODUCT HERO ========== -->
+<section class="product-hero" id="product">
+  <div class="container">
+    <div class="product-hero-grid">
+      <!-- Gallery -->
+      <div class="product-gallery reveal">
+        <div class="product-main-image" id="mainImage">
+          <span class="product-badge" id="productBadge">Best Seller</span>
+          <button class="product-wishlist" aria-label="Add to wishlist">♡</button>
+          <img src="p1.jpeg" alt="Product" id="mainProductImage">
+        </div>
+       
+      </div>
+
+      <!-- Product Info -->
+      <div class="product-info-section reveal">
+        <div class="product-category" id="productCategory">Skincare</div>
+        <h1 class="product-name" id="productName">Radiance Botanical Serum</h1>
+        
+        <div class="product-rating">
+          <span class="stars" id="productStars">★★★★★</span>
+          <span class="rating-text" id="productRatingText">4.9 (247 Reviews)</span>
+        </div>
+
+        <div class="product-price">
+          <span class="price-current" id="productPrice">$128</span>
+          <span class="price-original" id="productOriginalPrice">$160</span>
+          <span class="price-discount" id="productDiscount">Save 20%</span>
+        </div>
+
+        <p class="product-description" id="productDescription">Rosehip and chamomile-infused oil for luminous, balanced skin.</p>
+
+        <!-- Options -->
+        <div class="product-options">
+          <!-- <div class="option-group">
+            <span class="option-label">Shade</span>
+            <div class="shade-selector">
+              <div class="shade-option active" data-shade="golden">
+                <span class="color-swatch" style="background:linear-gradient(135deg,#c9a961,#a8893f);"></span>
+                <span class="shade-tooltip">Golden Glow</span>
+              </div>
+              <div class="shade-option" data-shade="rose">
+                <span class="color-swatch" style="background:linear-gradient(135deg,#e8b4b8,#c9a0a4);"></span>
+                <span class="shade-tooltip">Rose Petal</span>
+              </div>
+              <div class="shade-option" data-shade="neutral">
+                <span class="color-swatch" style="background:linear-gradient(135deg,#d4c5a9,#b8a884);"></span>
+                <span class="shade-tooltip">Neutral</span>
+              </div>
+            </div>
+          </div> -->
+
+          <div class="option-group">
+            <span class="option-label">Size</span>
+            <div class="size-selector">
+              <div class="size-option active" data-size="30ml">30ml</div>
+              <div class="size-option" data-size="50ml">50ml</div>
+              <div class="size-option" data-size="100ml">100ml</div>
+            </div>
+          </div>
+
+          <div class="option-group">
+            <span class="option-label">Variant</span>
+            <div class="variant-selector">
+              <div class="variant-option active" data-variant="standard">Standard</div>
+              <div class="variant-option" data-variant="gift">Gift Set</div>
+              <div class="variant-option" data-variant="refill">Refill</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quantity -->
+        <div class="quantity-selector">
+          <button class="qty-btn" id="qtyMinus">−</button>
+          <span class="qty-value" id="qtyValue">1</span>
+          <button class="qty-btn" id="qtyPlus">+</button>
+        </div>
+
+        <!-- Actions -->
+        <div class="product-actions">
+          <button class="btn-primary"><span>Add to Cart</span></button>
+          <button class="btn-secondary"><span>Buy Now</span></button>
+        </div>
+
+        <!-- Delivery Info -->
+        <div class="delivery-info">
+          <div class="delivery-item">
+            <span class="icon">🚚</span>
+            <span>Free delivery on orders ₹999+</span>
+          </div>
+          <div class="delivery-item">
+            <span class="icon">↻</span>
+            <span>100% Halal</span>
+          </div>
+        </div>
+
+        <!-- Secure Checkout -->
+        <!-- <div class="secure-checkout">
+          <span>🔒 Secure Checkout</span>
+          <div class="payment-icons">
+            <span>💳</span>
+            <span>📱</span>
+            <span>🛡️</span>
+          </div>
+        </div> -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PRODUCT DETAILS ========== -->
+<section class="details-section" id="details">
+  <div class="container">
+    <div class="reveal" style="text-align:center;">
+      <div class="section-label" style="justify-content:center;">Product Details</div>
+      <h2 class="section-title">Everything you need<br><em>to know</em></h2>
+    </div>
+
+    <div class="tabs" id="productTabs">
+      <button class="tab-btn active" data-tab="description">Description</button>
+      <button class="tab-btn" data-tab="ingredients">Key Ingredients</button>
+      <button class="tab-btn" data-tab="benefits">Benefits</button>
+      <button class="tab-btn" data-tab="howtouse">How to Use</button>
+    </div>
+
+    <div class="tab-content active" id="tabDescription">
+      <p id="tabDescriptionText">Loading product details...</p>
+    </div>
+
+    <div class="tab-content" id="tabIngredients">
+      <ul id="tabIngredientsList"></ul>
+    </div>
+
+    <div class="tab-content" id="tabBenefits">
+      <ul id="tabBenefitsList"></ul>
+    </div>
+
+    <div class="tab-content" id="tabHowToUse">
+      <p id="tabHowToUseText">Loading...</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== INGREDIENTS ========== -->
+<section class="ingredients-section" id="ingredients">
+  <div class="container">
+    <div class="reveal" style="text-align:center;">
+      <div class="section-label" style="justify-content:center;">The Botanical Library</div>
+      <h2 class="section-title">Key active <em>ingredients</em></h2>
+    </div>
+    <div class="ingredient-cards" id="ingredientCards">
+      <!-- Dynamic -->
+    </div>
+  </div>
+</section>
+
+<!-- ========== ROUTINE ========== -->
+<section class="routine-section" id="routine">
+  <div class="container">
+    <div class="reveal" style="text-align:center;">
+      <div class="section-label" style="justify-content:center;">The Ritual</div>
+      <h2 class="section-title">Your <em>daily</em> routine</h2>
+    </div>
+    <div class="routine-steps">
+      <div class="routine-step">
+        <div class="step-number">01</div>
+        <div class="step-icon">🧴</div>
+        <h4>Cleanse</h4>
+        <p>Gentle gel cleanser</p>
+      </div>
+      <div class="routine-step">
+        <div class="step-number">02</div>
+        <div class="step-icon">💧</div>
+        <h4>Tone</h4>
+        <p>Hydrating essence</p>
+      </div>
+      <div class="routine-step active-step">
+        <div class="step-number">03</div>
+        <div class="step-icon">✨</div>
+        <h4 id="routineProductName">Serum</h4>
+        <p id="routineProductDesc">Radiance Serum</p>
+      </div>
+      <div class="routine-step">
+        <div class="step-number">04</div>
+        <div class="step-icon">🌙</div>
+        <h4>Treat</h4>
+        <p>Night cream</p>
+      </div>
+      <div class="routine-step">
+        <div class="step-number">05</div>
+        <div class="step-icon">🛡️</div>
+        <h4>Protect</h4>
+        <p>SPF shield</p>
+      </div>
+      <div class="routine-step">
+        <div class="step-number">06</div>
+        <div class="step-icon">💤</div>
+        <h4>Recovery</h4>
+        <p>Overnight balm</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== BEFORE/AFTER ========== -->
+<section class="ba-section" id="ba">
+  <div class="container">
+    <div class="reveal" style="text-align:center;">
+      <div class="section-label" style="justify-content:center;">Visible Results</div>
+      <h2 class="section-title">See the <em>difference</em></h2>
+    </div>
+    <div class="ba-container reveal">
+      <div class="ba-slider" id="baSlider">
+        <div class="ba-img ba-before">
+          <img src="before.png" alt="Before">
+        </div>
+        <div class="ba-img ba-after" id="baAfter">
+          <img src="after.png" alt="After">
+        </div>
+        <div class="ba-label ba-label-before">Before</div>
+        <div class="ba-label ba-label-after">After 6 Weeks</div>
+        <div class="ba-handle" id="baHandle">
+          <div class="ba-handle-grip"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== REVIEWS ========== -->
+<section class="reviews-section" id="reviews">
+  <div class="container">
+    <div class="reveal" style="text-align:center;">
+      <div class="section-label" style="justify-content:center;">Real Results</div>
+      <h2 class="section-title">What our customers <em>say</em></h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-summary reveal">
+        <div class="big-rating" id="reviewBigRating">4.9</div>
+        <div class="big-stars" id="reviewBigStars">★★★★★</div>
+        <div class="total-reviews" id="reviewTotal">Based on 247 reviews</div>
+        <div style="margin-top:1.5rem;">
+          <div class="rating-bar">
+            <span class="bar-label">5★</span>
+            <div class="bar-track"><div class="bar-fill" style="width:85%;"></div></div>
+            <span class="bar-count">210</span>
+          </div>
+          <div class="rating-bar">
+            <span class="bar-label">4★</span>
+            <div class="bar-track"><div class="bar-fill" style="width:10%;"></div></div>
+            <span class="bar-count">25</span>
+          </div>
+          <div class="rating-bar">
+            <span class="bar-label">3★</span>
+            <div class="bar-track"><div class="bar-fill" style="width:3%;"></div></div>
+            <span class="bar-count">7</span>
+          </div>
+          <div class="rating-bar">
+            <span class="bar-label">2★</span>
+            <div class="bar-track"><div class="bar-fill" style="width:1%;"></div></div>
+            <span class="bar-count">3</span>
+          </div>
+          <div class="rating-bar">
+            <span class="bar-label">1★</span>
+            <div class="bar-track"><div class="bar-fill" style="width:1%;"></div></div>
+            <span class="bar-count">2</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-avatar">E</div>
+            <div>
+             
+              <div class="review-date">Verified Purchase • 2 weeks ago</div>
+            </div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text" id="reviewText1">I used your glowkit before my marriage for some time, and i got such a beautiful and glowing skin. It changed the texture and complexion of my skin totally. The kit just works amazingly and everyone is just complementing me on my skin right now</p>
+          <div class="review-verified">✓ Verified Purchase</div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-avatar">S</div>
+            <div>
+              
+              <div class="review-date">Verified Purchase • 1 month ago</div>
+            </div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text" id="reviewText2">The texture is divine and it absorbs beautifully. My skin feels hydrated and looks radiant.</p>
+          <div class="review-verified">✓ Verified Purchase</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== RELATED PRODUCTS ========== -->
+<section class="related-section">
+  <div class="container">
+    <div class="reveal" style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:2rem;">
+      <div>
+        <div class="section-label">Complete Your Ritual</div>
+        <h2 class="section-title">You might also <em>love</em></h2>
+      </div>
+    </div>
+    <div class="related-scroll" id="relatedProducts">
+      <!-- Dynamic -->
+    </div>
+  </div>
+</section>
+
+<!-- ========== NEWSLETTER ========== -->
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="footer-content">
+    <div class="container">
+      <div class="footer-cta reveal" style="text-align:center;">
+        <h2>Begin your<br><em>ritual</em> today</h2>
+        <div style="margin-top:2rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+          <a href="shop.html"><button class="btn-primary" style="background:var(--gold);color:var(--forest-deep);"><span>Shop the Collection</span></button></a>
+          <a href="contact.html"><button class="btn-secondary" style="border-color:var(--cream);color:var(--cream);"><span>Book a Consultation</span></button></a>
+        </div>
+        <div class="newsletter-form">
+          <form id="newsletterForm" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="265f3e9f-7787-4118-a423-f821ad7b664b">
+            <input type="hidden" name="subject" value="New Newsletter Subscription">
+            <input type="hidden" name="from_name" value="PureCare Newsletter">
+            <input type="checkbox" name="botcheck" style="display:none;">
+            <input type="email" name="email" placeholder="email for botanical letters" required>
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <img src="Pc_Logo.png" alt="PureCare Logo" class="footer-logo-img">
+            Pure<span style="color:var(--gold);">Care</span>
+          </div>
+          <p>Natural by Nature. A luxury botanical skincare house crafting formulas at the intersection of ancient herbal wisdom and modern dermaceutical science.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a href="shop.html">Protein Wash</a>
+          <a href="shop.html">Serums & Oils</a>
+          <a href="shop.html">Beard Oil</a>
+          <a href="shop.html">Body Care</a>
+          <a href="shop.html">Gifting Solutions</a>
+        </div>
+        <div class="footer-col">
+          <h4>Discover</h4>
+          <a href="about.html">Our Story</a>
+          <a href="about.html">Ingredient Library</a>
+          <a href="about.html">Sustainability</a>
+          <a href="contact.html">Consultations</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="contact.html">Contact</a>
+          <a href="contact.html">Shipping & Returns</a>
+          <a href="index.html">FAQ</a>
+          <a href="shop.html">Find a Boutique</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© <span id="footerYear"></span> PureCare Botanicals. Crafted with intention.</div>
+        <div class="socials" style="display:flex;gap:0.75rem;align-items:center;">
+          <a href="#" aria-label="Instagram" style="display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid rgba(245,241,232,0.15);color:#b5c9b0;text-decoration:none;transition:all 0.3s ease;background:transparent;cursor:pointer;"
+             onmouseover="this.style.background='#c9a961';this.style.borderColor='#c9a961';this.style.color='#0d1f17';this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 24px rgba(201,169,97,0.2)'"
+             onmouseout="this.style.background='transparent';this.style.borderColor='rgba(245,241,232,0.15)';this.style.color='#b5c9b0';this.style.transform='translateY(0)';this.style.boxShadow='none'">
+            <svg viewBox="0 0 24 24" width="18" height="18" style="fill:currentColor;transition:fill 0.3s ease;">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="Twitter" style="display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid rgba(245,241,232,0.15);color:#b5c9b0;text-decoration:none;transition:all 0.3s ease;background:transparent;cursor:pointer;"
+             onmouseover="this.style.background='#c9a961';this.style.borderColor='#c9a961';this.style.color='#0d1f17';this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 24px rgba(201,169,97,0.2)'"
+             onmouseout="this.style.background='transparent';this.style.borderColor='rgba(245,241,232,0.15)';this.style.color='#b5c9b0';this.style.transform='translateY(0)';this.style.boxShadow='none'">
+            <svg viewBox="0 0 24 24" width="18" height="18" style="fill:currentColor;transition:fill 0.3s ease;">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="Pinterest" style="display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid rgba(245,241,232,0.15);color:#b5c9b0;text-decoration:none;transition:all 0.3s ease;background:transparent;cursor:pointer;"
+             onmouseover="this.style.background='#c9a961';this.style.borderColor='#c9a961';this.style.color='#0d1f17';this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 24px rgba(201,169,97,0.2)'"
+             onmouseout="this.style.background='transparent';this.style.borderColor='rgba(245,241,232,0.15)';this.style.color='#b5c9b0';this.style.transform='translateY(0)';this.style.boxShadow='none'">
+            <svg viewBox="0 0 24 24" width="18" height="18" style="fill:currentColor;transition:fill 0.3s ease;">
+              <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.244 3.768-5.487 0-2.866-2.059-4.874-5.002-4.874-3.408 0-5.408 2.558-5.408 5.197 0 1.029.397 2.134.893 2.735.098.119.112.224.084.345-.09.379-.293 1.177-.337 1.337-.052.221-.174.269-.399.161-1.49-.696-2.424-2.878-2.424-4.637 0-3.775 2.741-7.24 7.904-7.24 4.147 0 7.372 2.956 7.372 6.905 0 4.123-2.597 7.444-6.2 7.444-1.211 0-2.35-.631-2.74-1.374 0 0-.599 2.281-.746 2.842-.27 1.039-1.001 2.344-1.491 3.14.777.24 1.602.369 2.459.369 6.621 0 11.988-5.367 11.988-11.987C23.99 5.367 18.623 0 12.017 0z"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="YouTube" style="display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid rgba(245,241,232,0.15);color:#b5c9b0;text-decoration:none;transition:all 0.3s ease;background:transparent;cursor:pointer;"
+             onmouseover="this.style.background='#c9a961';this.style.borderColor='#c9a961';this.style.color='#0d1f17';this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 24px rgba(201,169,97,0.2)'"
+             onmouseout="this.style.background='transparent';this.style.borderColor='rgba(245,241,232,0.15)';this.style.color='#b5c9b0';this.style.transform='translateY(0)';this.style.boxShadow='none'">
+            <svg viewBox="0 0 24 24" width="18" height="18" style="fill:currentColor;transition:fill 0.3s ease;">
+              <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+          </a>
+        </div>
+        <div>Privacy · Terms · Cookies</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Landscape -->
+  <div class="footer-landscape">
+    <svg viewBox="0 0 1920 600" preserveAspectRatio="xMidYMax slice" style="width:100%;height:100%;">
+      <defs>
+        <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050d09"/><stop offset="50%" stop-color="#0d1f17"/><stop offset="100%" stop-color="#1a3a2e"/></linearGradient>
+        <radialGradient id="moonGlow"><stop offset="0" stop-color="#e6d5a8" stop-opacity=".4"/><stop offset="100%" stop-color="#e6d5a8" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="1920" height="600" fill="url(#nightSky)"/>
+      <g fill="#fff">
+        <circle cx="100" cy="50" r="1" opacity=".8"><animate attributeName="opacity" values=".8;.2;.8" dur="3s" repeatCount="indefinite"/></circle>
+        <circle cx="250" cy="80" r=".8" opacity=".6"><animate attributeName="opacity" values=".6;.1;.6" dur="4s" repeatCount="indefinite"/></circle>
+        <circle cx="400" cy="40" r="1.2" opacity=".9"><animate attributeName="opacity" values=".9;.3;.9" dur="2.5s" repeatCount="indefinite"/></circle>
+        <circle cx="550" cy="90" r=".7" opacity=".5"><animate attributeName="opacity" values=".5;.1;.5" dur="3.5s" repeatCount="indefinite"/></circle>
+        <circle cx="700" cy="60" r="1" opacity=".7"><animate attributeName="opacity" values=".7;.2;.7" dur="2.8s" repeatCount="indefinite"/></circle>
+        <circle cx="850" cy="100" r=".9" opacity=".8"><animate attributeName="opacity" values=".8;.2;.8" dur="3.2s" repeatCount="indefinite"/></circle>
+        <circle cx="1200" cy="70" r="1.1" opacity=".9"><animate attributeName="opacity" values=".9;.3;.9" dur="2.7s" repeatCount="indefinite"/></circle>
+        <circle cx="1350" cy="110" r=".8" opacity=".6"><animate attributeName="opacity" values=".6;.1;.6" dur="3.8s" repeatCount="indefinite"/></circle>
+        <circle cx="1500" cy="50" r="1" opacity=".7"><animate attributeName="opacity" values=".7;.2;.7" dur="3.1s" repeatCount="indefinite"/></circle>
+        <circle cx="1700" cy="90" r=".9" opacity=".8"><animate attributeName="opacity" values=".8;.2;.8" dur="2.9s" repeatCount="indefinite"/></circle>
+        <circle cx="1800" cy="60" r="1.2" opacity=".9"><animate attributeName="opacity" values=".9;.3;.9" dur="3.5s" repeatCount="indefinite"/></circle>
+      </g>
+      <circle cx="1500" cy="150" r="80" fill="url(#moonGlow)"/>
+      <circle cx="1500" cy="150" r="40" fill="#e6d5a8" opacity=".95"/>
+      <circle cx="1490" cy="140" r="6" fill="#d4c5a9" opacity=".4"/>
+      <circle cx="1510" cy="155" r="4" fill="#d4c5a9" opacity=".3"/>
+      <circle cx="1505" cy="165" r="3" fill="#d4c5a9" opacity=".3"/>
+      <path d="M0,350 L150,220 L300,300 L500,180 L700,280 L900,160 L1100,250 L1300,170 L1500,240 L1700,180 L1920,260 L1920,600 L0,600 Z" fill="#1a3a2e" opacity=".5"/>
+      <path d="M0,420 L200,300 L400,380 L600,280 L800,360 L1000,260 L1200,340 L1400,270 L1600,350 L1800,290 L1920,330 L1920,600 L0,600 Z" fill="#0d1f17" opacity=".7"/>
+      <path d="M0,480 L200,420 L450,460 L700,410 L950,450 L1200,420 L1450,455 L1700,415 L1920,440 L1920,600 L0,600 Z" fill="#050d09"/>
+      <g fill="#0d1f17">
+        <path d="M80,470 L80,420 Q70,400 75,380 Q65,360 80,340 Q90,360 85,380 Q95,400 80,420 Z"/>
+        <rect x="78" y="460" width="4" height="20"/>
+        <path d="M200,460 L200,400 Q190,380 195,360 Q185,340 200,320 Q215,340 210,360 Q220,380 200,400 Z"/>
+        <rect x="198" y="450" width="4" height="20"/>
+        <path d="M450,470 L450,415 Q440,395 445,375 Q435,355 450,335 Q465,355 460,375 Q470,395 450,415 Z"/>
+        <rect x="448" y="460" width="4" height="20"/>
+        <path d="M700,455 L700,395 Q690,375 695,355 Q685,335 700,315 Q715,335 710,355 Q720,375 700,395 Z"/>
+        <rect x="698" y="445" width="4" height="20"/>
+        <path d="M950,465 L950,410 Q940,390 945,370 Q935,350 950,330 Q965,350 960,370 Q970,390 950,410 Z"/>
+        <rect x="948" y="455" width="4" height="20"/>
+        <path d="M1200,460 L1200,400 Q1190,380 1195,360 Q1185,340 1200,320 Q1215,340 1210,360 Q1220,380 1200,400 Z"/>
+        <rect x="1198" y="450" width="4" height="20"/>
+        <path d="M1450,470 L1450,420 Q1440,400 1445,380 Q1435,360 1450,340 Q1465,360 1460,380 Q1470,400 1450,420 Z"/>
+        <rect x="1448" y="460" width="4" height="20"/>
+        <path d="M1700,460 L1700,400 Q1690,380 1695,360 Q1685,340 1700,320 Q1715,340 1710,360 Q1720,380 1700,400 Z"/>
+        <rect x="1698" y="450" width="4" height="20"/>
+      </g>
+      <path d="M0,520 Q400,500 800,515 Q1200,530 1920,510 L1920,600 L0,600 Z" fill="#a8c4d4" opacity=".15"/>
+      <path d="M0,535 Q400,520 800,530 Q1200,542 1920,525" stroke="#c8d5d1" stroke-width="1.5" fill="none" opacity=".3"/>
+      <g>
+        <circle cx="300" cy="380" r="2" fill="#e6d5a8"><animate attributeName="opacity" values="0;1;0" dur="3s" repeatCount="indefinite"/></circle>
+        <circle cx="500" cy="350" r="1.5" fill="#e6d5a8"><animate attributeName="opacity" values="0;1;0" dur="2.5s" begin=".5s" repeatCount="indefinite"/></circle>
+        <circle cx="750" cy="370" r="2" fill="#e6d5a8"><animate attributeName="opacity" values="0;1;0" dur="3.5s" begin="1s" repeatCount="indefinite"/></circle>
+        <circle cx="950" cy="340" r="1.5" fill="#e6d5a8"><animate attributeName="opacity" values="0;1;0" dur="2.8s" begin="1.5s" repeatCount="indefinite"/></circle>
+        <circle cx="1150" cy="360" r="2" fill="#e6d5a8"><animate attributeName="opacity" values="0;1;0" dur="3.2s" begin=".3s" repeatCount="indefinite"/></circle>
+        <circle cx="1400" cy="380" r="1.5" fill="#e6d5a8"><animate attributeName="opacity" values="0;1;0" dur="2.7s" begin="1.2s" repeatCount="indefinite"/></circle>
+        <circle cx="1600" cy="350" r="2" fill="#e6d5a8"><animate attributeName="opacity" values="0;1;0" dur="3.3s" begin=".7s" repeatCount="indefinite"/></circle>
+        <circle cx="1800" cy="370" r="1.5" fill="#e6d5a8"><animate attributeName="opacity" values="0;1;0" dur="2.9s" begin="1.8s" repeatCount="indefinite"/></circle>
+      </g>
+    </svg>
+  </div>
+</footer>
+
+<!-- ========== STICKY ADD TO CART (Mobile) ========== -->
+<div class="sticky-cart" id="stickyCart">
+  <div class="sticky-info">
+    <span class="sticky-name" id="stickyName">Radiance Botanical Serum</span>
+    <span class="sticky-price" id="stickyPrice">$128</span>
+  </div>
+  <button class="sticky-btn">Add to Cart</button>
+</div>
+
+<!-- ========== JAVASCRIPT ========== -->
+<script>
+// ========== GET PRODUCT FROM URL ==========
+function getProductFromURL() {
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get('id');
+  return id ? PRODUCTS.find(p => p.id === parseInt(id)) : null;
+}
+
+// ========== UPDATE PAGE WITH PRODUCT DATA ==========
+const product = getProductFromURL();
+
+// If no product found, redirect to shop page
+if (!product) {
+  window.location.href = 'shop.html';
+}
+
+// ========== RENDER PRODUCT ==========
+function renderProduct() {
+  // Update title
+  document.title = `PureCare — ${product.name}`;
+
+  // Hero section
+  document.querySelector('.product-category').textContent = product.category.charAt(0).toUpperCase() + product.category.slice(1);
+  document.getElementById('productName').textContent = product.name;
+  
+  // Rating
+  const fullStars = Math.floor(product.rating);
+  const hasHalfStar = product.rating % 1 >= 0.5;
+  let starsHTML = '★'.repeat(fullStars) + (hasHalfStar ? '★' : '');
+  document.getElementById('productStars').textContent = starsHTML;
+  document.getElementById('productRatingText').textContent = `${product.rating} (${product.reviews} Reviews)`;
+
+  // Price
+  document.getElementById('productPrice').textContent = `$${product.price}`;
+  const originalEl = document.getElementById('productOriginalPrice');
+  const discountEl = document.getElementById('productDiscount');
+  
+  if (product.originalPrice) {
+    originalEl.textContent = `$${product.originalPrice}`;
+    originalEl.style.display = 'inline';
+    const discount = Math.round((1 - product.price / product.originalPrice) * 100);
+    discountEl.textContent = `Save ${discount}%`;
+    discountEl.style.display = 'inline';
+  } else {
+    originalEl.style.display = 'none';
+    discountEl.style.display = 'none';
+  }
+
+  // Description
+  document.getElementById('productDescription').textContent = product.description;
+
+  // Badge
+  const badgeEl = document.getElementById('productBadge');
+  if (product.badge) {
+    badgeEl.textContent = product.badge;
+    badgeEl.style.display = 'inline-block';
+  } else {
+    badgeEl.style.display = 'none';
+  }
+
+  // Main image
+  document.getElementById('mainProductImage').src = product.image;
+  document.querySelectorAll('.thumb-item img').forEach(img => img.src = product.image);
+  document.querySelectorAll('.thumb-item').forEach(item => item.dataset.image = product.image);
+
+  // Tabs
+  document.getElementById('tabDescriptionText').textContent = product.longDescription || product.description;
+  
+  // Ingredients
+  const ingredientList = document.getElementById('tabIngredientsList');
+  ingredientList.innerHTML = '';
+  if (product.ingredients) {
+    product.ingredients.forEach(ing => {
+      const li = document.createElement('li');
+      li.innerHTML = `<strong>${ing}</strong>`;
+      ingredientList.appendChild(li);
+    });
+  }
+
+  // Benefits
+  const benefitsList = document.getElementById('tabBenefitsList');
+  benefitsList.innerHTML = '';
+  if (product.benefits) {
+    product.benefits.forEach(benefit => {
+      const li = document.createElement('li');
+      li.textContent = benefit;
+      benefitsList.appendChild(li);
+    });
+  }
+
+  document.getElementById('tabHowToUseText').textContent = product.howToUse || 'Apply as directed on packaging.';
+
+  // Ingredients section
+  const ingredientCards = document.getElementById('ingredientCards');
+  ingredientCards.innerHTML = '';
+  if (product.ingredients) {
+    const icons = ['🌹', '🌿', '🍵', '🌱', '💧', '✨', '🌸', '🍃'];
+    product.ingredients.forEach((ing, i) => {
+      const card = document.createElement('div');
+      card.className = 'ingredient-card reveal';
+      card.innerHTML = `
+        <div class="icon">${icons[i % icons.length]}</div>
+        <h4>${ing}</h4>
+        <p>Potent botanical active for radiant skin</p>
+      `;
+      ingredientCards.appendChild(card);
+    });
+  }
+
+  // Routine
+  document.getElementById('routineProductName').textContent = product.name;
+  document.getElementById('routineProductDesc').textContent = product.category.charAt(0).toUpperCase() + product.category.slice(1);
+
+  // Reviews
+  document.getElementById('reviewBigRating').textContent = product.rating;
+  document.getElementById('reviewBigStars').textContent = starsHTML;
+  document.getElementById('reviewTotal').textContent = `Based on ${product.reviews} reviews`;
+  
+  // Review texts
+  const reviewTexts = [
+    `This ${product.name} has completely transformed my skin. After just 4 weeks, my complexion is noticeably brighter and smoother.`,
+    `The texture is divine and it absorbs beautifully. My skin feels hydrated and looks radiant.`
+  ];
+  document.getElementById('reviewText1').textContent = reviewTexts[0];
+  document.getElementById('reviewText2').textContent = reviewTexts[1];
+
+  // Sticky cart
+  document.getElementById('stickyName').textContent = product.name;
+  document.getElementById('stickyPrice').textContent = `$${product.price}`;
+
+  // Related products (exclude current)
+  const related = PRODUCTS.filter(p => p.id !== product.id).slice(0, 4);
+  const relatedContainer = document.getElementById('relatedProducts');
+  relatedContainer.innerHTML = '';
+  related.forEach(p => {
+    const card = document.createElement('a');
+    card.href = `product.html?id=${p.id}`;
+    card.className = 'related-card';
+    card.innerHTML = `
+      <div class="card-image">
+        ${p.badge ? `<span class="card-badge">${p.badge}</span>` : ''}
+        <img src="${p.image}" alt="${p.name}">
+      </div>
+      <div class="card-info">
+        <div class="card-category">${p.category}</div>
+        <h4>${p.name}</h4>
+        <div class="card-price">$${p.price}</div>
+        <div class="card-add">View Product</div>
+      </div>
+    `;
+    relatedContainer.appendChild(card);
+  });
+}
+
+// ========== RUN ==========
+renderProduct();
+
+// ========== CUSTOM CURSOR ==========
+const dot = document.querySelector('.cursor-dot');
+const ring = document.querySelector('.cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX;
+  my = e.clientY;
+  dot.style.left = mx + 'px';
+  dot.style.top = my + 'px';
+});
+
+function animRing() {
+  rx += (mx - rx) * 0.15;
+  ry += (my - ry) * 0.15;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+
+document.querySelectorAll('a, button, .ingredient-card, .product-card, .collection-item, .faq-question, .ba-slider, .shade-option, .size-option, .variant-option, .thumb-item, .related-card').forEach(el => {
+  el.addEventListener('mouseenter', () => ring.classList.add('hover'));
+  el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
+});
+
+// ========== LENIS SMOOTH SCROLL ==========
+const lenis = new Lenis({
+  duration: 1.4,
+  easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+  smoothWheel: true
+});
+
+function raf(time) {
+  lenis.raf(time);
+  requestAnimationFrame(raf);
+}
+requestAnimationFrame(raf);
+
+// ========== GSAP SETUP ==========
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+lenis.on('scroll', ScrollTrigger.update);
+
+// ========== NAVIGATION SCROLL EFFECT ==========
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('.main-nav');
+  if (window.scrollY > 50) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+});
+
+// ========== NAV LINKS SMOOTH SCROLL ==========
+document.querySelectorAll('.nav-links a, .nav-cta').forEach(link => {
+  link.addEventListener('click', e => {
+    const href = link.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if (target) lenis.scrollTo(target, { offset: -50, duration: 1.5 });
+    }
+  });
+});
+
+// ========== REVEAL ANIMATIONS ==========
+document.querySelectorAll('.reveal').forEach(el => {
+  ScrollTrigger.create({
+    trigger: el,
+    start: 'top 85%',
+    once: true,
+    onEnter: () => el.classList.add('visible')
+  });
+});
+
+// ========== PRODUCT GALLERY ==========
+const thumbnails = document.querySelectorAll('.thumb-item');
+const mainImage = document.getElementById('mainProductImage');
+
+thumbnails.forEach(thumb => {
+  thumb.addEventListener('click', () => {
+    thumbnails.forEach(t => t.classList.remove('active'));
+    thumb.classList.add('active');
+    const imgSrc = thumb.dataset.image;
+    mainImage.src = imgSrc;
+    mainImage.style.opacity = '0';
+    setTimeout(() => { mainImage.style.opacity = '1'; }, 100);
+  });
+});
+
+// ========== SHADE SELECTOR ==========
+document.querySelectorAll('.shade-option').forEach(option => {
+  option.addEventListener('click', () => {
+    document.querySelectorAll('.shade-option').forEach(o => o.classList.remove('active'));
+    option.classList.add('active');
+  });
+});
+
+// ========== SIZE SELECTOR ==========
+document.querySelectorAll('.size-option').forEach(option => {
+  option.addEventListener('click', () => {
+    document.querySelectorAll('.size-option').forEach(o => o.classList.remove('active'));
+    option.classList.add('active');
+  });
+});
+
+// ========== VARIANT SELECTOR ==========
+document.querySelectorAll('.variant-option').forEach(option => {
+  option.addEventListener('click', () => {
+    document.querySelectorAll('.variant-option').forEach(o => o.classList.remove('active'));
+    option.classList.add('active');
+  });
+});
+
+// ========== QUANTITY SELECTOR ==========
+let qty = 1;
+const qtyValue = document.getElementById('qtyValue');
+document.getElementById('qtyMinus').addEventListener('click', () => {
+  if (qty > 1) {
+    qty--;
+    qtyValue.textContent = qty;
+  }
+});
+document.getElementById('qtyPlus').addEventListener('click', () => {
+  qty++;
+  qtyValue.textContent = qty;
+});
+
+// ========== TABS ==========
+const tabBtns = document.querySelectorAll('.tab-btn');
+const tabContents = {
+  description: document.getElementById('tabDescription'),
+  ingredients: document.getElementById('tabIngredients'),
+  benefits: document.getElementById('tabBenefits'),
+  howtouse: document.getElementById('tabHowToUse')
+};
+
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    tabBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    Object.keys(tabContents).forEach(key => {
+      tabContents[key].classList.remove('active');
+    });
+    tabContents[btn.dataset.tab].classList.add('active');
+  });
+});
+
+// ========== BEFORE/AFTER SLIDER ==========
+const baSlider = document.getElementById('baSlider');
+const baAfter = document.getElementById('baAfter');
+const baHandle = document.getElementById('baHandle');
+let isDragging = false;
+
+function setBA(x) {
+  const rect = baSlider.getBoundingClientRect();
+  const pct = Math.max(0, Math.min(100, ((x - rect.left) / rect.width) * 100));
+  baAfter.style.width = pct + '%';
+  baHandle.style.left = pct + '%';
+}
+
+baSlider.addEventListener('mousedown', e => { isDragging = true; setBA(e.clientX); });
+window.addEventListener('mousemove', e => { if (isDragging) setBA(e.clientX); });
+window.addEventListener('mouseup', () => isDragging = false);
+baSlider.addEventListener('touchstart', e => { isDragging = true; setBA(e.touches[0].clientX); });
+window.addEventListener('touchmove', e => { if (isDragging) setBA(e.touches[0].clientX); });
+window.addEventListener('touchend', () => isDragging = false);
+
+setBA(baSlider.getBoundingClientRect().width * 0.5);
+
+// ========== RELATED PRODUCTS SCROLL ==========
+document.querySelector('.related-scroll').addEventListener('wheel', e => {
+  e.preventDefault();
+  e.currentTarget.scrollLeft += e.deltaY * 0.5;
+}, { passive: false });
+
+// ========== STICKY CART VISIBILITY ==========
+const stickyCart = document.getElementById('stickyCart');
+const productSection = document.querySelector('.product-hero');
+
+window.addEventListener('scroll', () => {
+  const rect = productSection.getBoundingClientRect();
+  if (rect.bottom < 0) {
+    stickyCart.style.display = 'flex';
+  } else {
+    stickyCart.style.display = 'none';
+  }
+});
+
+// ========== BUTTON HOVER EFFECTS ==========
+document.querySelectorAll('.btn-primary, .btn-secondary, .nav-cta, .sticky-btn').forEach(btn => {
+  btn.addEventListener('mouseenter', () => { dot.style.width = '12px'; dot.style.height = '12px'; });
+  btn.addEventListener('mouseleave', () => { dot.style.width = '6px'; dot.style.height = '6px'; });
+});
+
+console.log('✨ PureCare — Product Page Loaded for:', product.name);
+</script>
+</body>
+</html>
